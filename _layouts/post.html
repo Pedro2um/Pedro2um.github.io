@@ -1,0 +1,68 @@
+---
+layout: default
+---
+
+<div class="post-page">
+  <header class="post-header">
+    <div class="post-header__content">
+      <p class="post-header__date">{{ page.date | date: "%B %d, %Y" }}</p>
+      <h1 class="post-header__title">{{ page.title }}</h1>
+      {% if page.subtitle %}
+      <p class="post-header__subtitle">{{ page.subtitle }}</p>
+      {% endif %}
+      {% if page.description %}
+      <p class="post-header__summary">{{ page.description }}</p>
+      {% endif %}
+      {% if page.tags %}
+      <div class="post-header__tags">
+        {% for tag in page.tags %}
+        <span>{{ tag }}</span>
+        {% endfor %}
+      </div>
+      {% endif %}
+    </div>
+    <nav class="post-header__nav" aria-label="Post navigation">
+      <a href="{{ '/' | relative_url }}">Home</a>
+      <a href="/about">About</a>
+      <a href="{{ '/feed.xml' | relative_url }}">Subscribe</a>
+    </nav>
+  </header>
+
+  <section class="post-body">
+    <article class="post-content" role="article">
+      {{ content }}
+      <p class="post-footer-note">
+        Feel free to reach out if you’d like to explore these ideas further.
+      </p>
+    </article>
+
+    <aside class="post-sidebar" aria-label="Post sidebar">
+      <section class="share-card">
+        <h3>Share this post</h3>
+        <div class="share-card__actions">
+          <a href="https://twitter.com/intent/tweet?text={{ page.title | uri_escape }}&url={{ page.url | absolute_url | uri_escape }}&via={{ site.github_username | uri_escape }}" target="_blank" rel="noopener">
+            <i class="fa fa-twitter"></i>
+            <span>Twitter</span>
+          </a>
+          <a href="https://www.linkedin.com/shareArticle?mini=true&url={{ page.url | absolute_url | uri_escape }}&title={{ page.title | uri_escape }}" target="_blank" rel="noopener">
+            <i class="fa fa-linkedin"></i>
+            <span>LinkedIn</span>
+          </a>
+          <a href="mailto:{{ site.author.email | uri_escape }}?subject={{ page.title | uri_escape }}&body={{ page.url | absolute_url | uri_escape }}" target="_blank" rel="noopener">
+            <i class="fa fa-envelope"></i>
+            <span>Email</span>
+          </a>
+        </div>
+      </section>
+      <section class="author-card">
+        <p class="author-card__label">Author</p>
+        <h3 class="author-card__name">{{ site.author.name }}</h3>
+        <p class="author-card__bio">{{ site.description }}</p>
+        <a class="author-card__contact" href="mailto:{{ site.author.email }}">
+          <i class="fa fa-paper-plane"></i>
+          <span>{{ site.author.email }}</span>
+        </a>
+      </section>
+    </aside>
+  </section>
+</div>
